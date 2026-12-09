@@ -1,6 +1,7 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?> 
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:KatalogMobilny"
              x:Class="KatalogMobilny.ProductListPage"
              Title="ProductListPage">
     <Grid RowSpacing="8" Padding="16">
@@ -15,6 +16,32 @@
         <CollectionView Grid.Row="1" x:Name="ProductCollectionView"
                         SelectionMode="Single"
                         SelectionChanged="ProductSelected">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:Produkt">
+                    <VerticalStackLayout>
+                        <Grid ColumnDefinitions="*,Auto" Padding="12,8" ColumnSpacing="8">
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label Text="{Binding Nazwa}" FontAttributes="Bold" />
+                                <Label Text="{Binding Kategoria}" FontSize="13" TextColor="Gray" />
+                                <Label Text="{Binding Cena, StringFormat='{0:F2} zł'}" />
+                                <Label Text="{Binding WartoscMagazynu, StringFormat='Wartość: {0:F2} zł'}"
+                               FontSize="13" TextColor="Gray" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1"
+                           Text="{Binding Ilosc, StringFormat='{0} szt.'}"
+                           VerticalOptions="Center">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding Ilosc}" Value="0">
+                                        <Setter Property="Text" Value="brak" />
+                                        <Setter Property="TextColor" Value="Red" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </Grid>
+                        <BoxView HeightRequest="1" Color="LightGray" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
             <CollectionView.EmptyView>
                 <Label Text="Brak produktów do wyświetlenia"
                        HorizontalOptions="Center"
