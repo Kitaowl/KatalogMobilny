@@ -9,17 +9,15 @@
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-        <!-- kolumn nie definiujemy bo bedzie tylko jedna -->
-        <Label Grid.Row="0" Text="Katalog produktów" 
-           FontSize="Large" FontAttributes="Bold" 
-           HorizontalOptions="Center" />
-        <CollectionView Grid.Row="1" x:Name="ProductCollectionView" 
+        <Label Grid.Row="0" Text="Katalog produktów"
+               FontSize="Large" FontAttributes="Bold"
+               HorizontalOptions="Center" />
+        <CollectionView Grid.Row="1" x:Name="ProductCollectionView"
                         SelectionMode="Single"
                         SelectionChanged="ProductSelected">
-            <!-- jeśli lista jest pusta: -->
             <CollectionView.EmptyView>
-                <Label Text="Brak produktów do wyświetlenia" 
-                       HorizontalOptions="Center" 
+                <Label Text="Brak produktów do wyświetlenia"
+                       HorizontalOptions="Center"
                        VerticalOptions="Center" />
             </CollectionView.EmptyView>
         </CollectionView>
@@ -28,16 +26,8 @@
             <Label x:Name="SelectedProductLabel" Text="Wybrany produkt: Brak" />
             <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
                 <Button Grid.Column="0" HeightRequest="48" Text="Dodaj produkt testowy" Clicked="AddProduct" />
-                <Button Grid.Column="1" HeightRequest="48" Text="Usuń wybrany produkt" Clicked="DeleteProduct"/>
+                <Button Grid.Column="1" HeightRequest="48" Text="Usuń wybrany produkt" Clicked="DeleteProduct" />
             </Grid>
         </VerticalStackLayout>
     </Grid>
-    <!--
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
-    -->
 </ContentPage>

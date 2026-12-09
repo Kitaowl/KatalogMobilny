@@ -11,21 +11,16 @@ public partial class ProductListPage : ContentPage
         new Produkt("Pamięć RAM 16 GB", 229, "Pamięci RAM", 12),
         new Produkt("Dysk SSD 1 TB", 349, "Dyski SSD", 7)
     };
+
     public ProductListPage()
     {
         InitializeComponent();
         ProductCollectionView.ItemsSource = produkty;
-        ProductCountLabel.Text = $"Produktów: {produkty.Count}";
+        RefreshCount();
     }
 
-    private /*async*/ void ProductSelected(object sender, SelectionChangedEventArgs e)
+    private void ProductSelected(object sender, SelectionChangedEventArgs e)
     {
-        //if(e.CurrentSelection.FirstOrDefault() is Produkt selectedProduct)
-        //{
-        //    await DisplayAlertAsync("Wybrano", 
-        //                            $"Wybrano produkt: {selectedProduct.Nazwa}", 
-        //                            "OK");
-        //}
         if (e.CurrentSelection.FirstOrDefault() is Produkt selectedProduct)
         {
             SelectedProductLabel.Text = $"Wybrano produkt: {selectedProduct.Nazwa}";
@@ -40,23 +35,30 @@ public partial class ProductListPage : ContentPage
     {
         int licznik = produkty.Count + 1;
         produkty.Add(new Produkt($"Nowy produkt {licznik}", 0, "Kategoria", 0));
-        RefreshCounter();
-    }
-    private void RefreshCounter()
-    {
-        ProductCountLabel.Text = $"Produktów: {produkty.Count}";
+        RefreshCount();
     }
 
-    private void DeleteProduct(object sender, EventArgs e)
+    private async void DeleteProduct(object sender, EventArgs e)
     {
         if (ProductCollectionView.SelectedItem is Produkt selectedProduct)
         {
-            produkty.Remove(selectedProduct);
-            RefreshCounter();
+            bool potwierdzenie = await DisplayAlertAsync("Usuń",
+                $"Usunąć produkt {selectedProduct.Nazwa}?", "Tak", "Nie");
+            if (potwierdzenie)
+            {
+                produkty.Remove(selectedProduct);
+                ProductCollectionView.SelectedItem = null;
+                RefreshCount();
+            }
         }
         else
         {
-            DisplayAlert("Usuń", "Najpierw wybierz produkt", "OK");
+            await DisplayAlertAsync("Usuń", "Najpierw wybierz produkt", "OK");
         }
+    }
+    private void RefreshCount()
+    {
+        double wartosc = Produkt.ObliczWartoscMagazynu(produkty.ToList());
+        ProductCountLabel.Text = $"Produktów: {produkty.Count}, wartość magazynu: {wartosc:f2} zł";
     }
 }
