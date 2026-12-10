@@ -24,8 +24,6 @@
                                 <Label Text="{Binding Nazwa}" FontAttributes="Bold" />
                                 <Label Text="{Binding Kategoria}" FontSize="13" TextColor="Gray" />
                                 <Label Text="{Binding Cena, StringFormat='{0:F2} zł'}" />
-                                <Label Text="{Binding WartoscMagazynu, StringFormat='Wartość: {0:F2} zł'}"
-                               FontSize="13" TextColor="Gray" />
                             </VerticalStackLayout>
                             <Label Grid.Column="1"
                            Text="{Binding Ilosc, StringFormat='{0} szt.'}"
