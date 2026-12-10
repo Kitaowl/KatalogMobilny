@@ -37,7 +37,7 @@ public partial class ProductListPage : ContentPage
         produkty.Add(new Produkt($"Nowy produkt {licznik}", 0, "Kategoria", 0));
         RefreshCount();
     }
-
+    
     private async void DeleteProduct(object sender, EventArgs e)
     {
         if (ProductCollectionView.SelectedItem is Produkt selectedProduct)

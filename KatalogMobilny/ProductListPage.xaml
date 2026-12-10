@@ -37,7 +37,6 @@
                                 </Label.Triggers>
                             </Label>
                         </Grid>
-                        <BoxView HeightRequest="1" Color="LightGray" />
                     </VerticalStackLayout>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
