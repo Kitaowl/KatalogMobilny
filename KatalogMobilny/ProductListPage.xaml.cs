@@ -42,23 +42,28 @@ public partial class ProductListPage : ContentPage
     {
         if (ProductCollectionView.SelectedItem is Produkt selectedProduct)
         {
-            bool potwierdzenie = await DisplayAlertAsync("Usuń",
-                $"Usunąć produkt {selectedProduct.Nazwa}?", "Tak", "Nie");
-            if (potwierdzenie)
-            {
-                produkty.Remove(selectedProduct);
-                ProductCollectionView.SelectedItem = null;
-                RefreshCount();
-            }
+            produkty.Remove(selectedProduct);
+            ProductCollectionView.SelectedItem = null;
+            RefreshCount();
         }
         else
         {
-            await DisplayAlertAsync("Usuń", "Najpierw wybierz produkt", "OK");
+            await DisplayAlertAsync("Usuń", "Najpierw wybierz produkt z listy", "OK");
         }
     }
+
     private void RefreshCount()
     {
         double wartosc = Produkt.ObliczWartoscMagazynu(produkty.ToList());
         ProductCountLabel.Text = $"Produktów: {produkty.Count}, wartość magazynu: {wartosc:f2} zł";
+    }
+
+    private void Button_Clicked(object sender, EventArgs e)
+    {
+        if (ProductCollectionView.SelectedItem is Produkt selectedProduct)
+        {
+            selectedProduct.Cena += 10;
+            RefreshCount();
+        }
     }
 }
